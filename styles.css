@@ -1,0 +1,337 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Shippori Mincho', serif;
+  background-color: #050505;
+  color: #e0e0e0;
+}
+
+.dialogue-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.dialogue-content {
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid white;
+}
+
+.dialogue-buttons button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#container {
+  width: 100vw;
+  height: 100vh;
+}
+
+.ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+}
+
+.instructions {
+  text-align: center;
+  background: rgba(10, 10, 10, 0.85);
+  padding: 50px;
+  border: 1px solid #333;
+  max-width: 600px;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.instructions:hover {
+  border-color: #666;
+  box-shadow: 0 0 50px rgba(50, 50, 50, 0.3);
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 0.5em;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.2em;
+  font-weight: normal;
+}
+
+.controls-info {
+  margin-top: 30px;
+}
+
+.start-hint {
+  font-size: 1.2em;
+  margin-bottom: 40px;
+  color: #aaa;
+  letter-spacing: 0.1em;
+  animation: pulse 2s infinite;
+}
+
+.start-button {
+  margin-bottom: 26px;
+  padding: 12px 24px;
+  border: 1px solid #777;
+  background: #111;
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.start-button:hover {
+  background: #fff;
+  color: #111;
+}
+
+.controls-detail {
+  text-align: left;
+  margin: 0 auto;
+  display: inline-block;
+  line-height: 2;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  padding: 20px 40px;
+}
+
+.controls-detail p {
+  margin: 5px 0;
+  color: #ccc;
+}
+
+.controls-detail strong {
+  color: #fff;
+  font-weight: normal;
+  border-bottom: 1px solid #555;
+}
+
+.loop-info {
+  margin-top: 30px;
+  font-size: 1.1em;
+  color: #888;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* New Styles */
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 24px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wanted-poster {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #444;
+  padding: 20px;
+  width: 220px;
+  pointer-events: none;
+  font-family: 'Shippori Mincho', serif;
+  color: #ccc;
+  backdrop-filter: blur(2px);
+}
+
+.wanted-poster h2 {
+  margin: 0 0 15px 0;
+  text-align: center;
+  border-bottom: 1px solid #444;
+  padding-bottom: 10px;
+  letter-spacing: 0.2em;
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: normal;
+}
+
+.target-desc {
+  font-size: 0.95em;
+  line-height: 1.8;
+  color: #aaa;
+}
+
+.result-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.result-content {
+  text-align: center;
+  background: transparent;
+  padding: 50px;
+  border: none;
+  min-width: 350px;
+}
+
+#resultTitle {
+  font-size: 4em;
+  margin: 0 0 30px 0;
+  color: #fff;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+#resultMessage {
+  font-size: 1.2em;
+  margin-bottom: 50px;
+  color: #888;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+#restartButton {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 15px 50px;
+  font-size: 1em;
+  cursor: pointer;
+  font-family: 'Shippori Mincho', serif;
+  letter-spacing: 0.2em;
+  transition: all 0.3s;
+}
+
+#restartButton:hover {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* Loop Effect */
+.looping::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  z-index: 9999;
+  animation: flash 1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Dialogue Box */
+#dialogueBox {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid white;
+  border-radius: 10px;
+  padding: 20px;
+  color: white;
+  font-size: 1.2rem;
+  text-align: center;
+  z-index: 100;
+  pointer-events: none;
+  /* Click through */
+}
+
+/* Game HUD */
+.game-hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #444;
+  padding: 15px;
+  border-radius: 5px;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+  min-width: 150px;
+  z-index: 1000;
+  /* Ensure it's on top */
+}
+
+.hud-item {
+  margin-bottom: 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.2em;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+}
+
+.hud-item:last-child {
+  margin-bottom: 0;
+}
+
+.hud-label {
+  color: #aaa;
+  margin-right: 10px;
+  font-size: 0.8em;
+  align-self: center;
+}
+
+.hud-value {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+#hudTimer {
+  color: #fff;
+}

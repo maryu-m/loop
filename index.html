@@ -1,0 +1,79 @@
+<!DOCTYPE html
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>夢の世界 - Dream World</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="container"></div>
+  <div id="crosshair">+</div>
+  <div id="wantedPoster" class="wanted-poster">
+    <h2>指名手配</h2>
+    <div id="targetDescription" class="target-desc">
+      読み込み中...
+    </div>
+  </div>
+
+  <div id="gameHUD" class="game-hud">
+    <div class="hud-item">
+      <span class="hud-label">残り時間</span>
+      <span id="hudTimer" class="hud-value">60.0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">ループ</span>
+      <span id="hudLoop" class="hud-value">1</span>
+    </div>
+  </div>
+
+  <div id="resultOverlay" class="result-overlay" style="display: none;">
+    <div class="result-content">
+      <h1 id="resultTitle"></h1>
+      <p id="resultMessage"></p>
+      <p>クリックしてリトライ</p>
+      <button id="restartButton">もう一度遊ぶ</button>
+    </div>
+  </div>
+
+  <div id="dialogueBox" style="display: none;">
+    <p id="dialogueText"></p>
+  </div>
+
+
+
+  <div class="ui-overlay">
+    <div class="instructions" id="instructions">
+      <h1>人探しゲーム</h1>
+      <div class="controls-info" id="controlsInfo">
+        <p class="start-hint">▶ クリック または Enter で開始</p>
+        <button id="startButton" class="start-button" type="button">ゲーム開始</button>
+        <div class="controls-detail">
+          <p><strong>ターゲット</strong>: 特徴に一致する人を探してください。</p>
+          <p><strong>クリック</strong>: 人物を特定します。</p>
+          <p><strong>W/A/S/D</strong>: 移動</p>
+          <p><strong>マウス</strong>: 視点移動</p>
+        </div>
+        <p class="loop-info">
+          ループ: <span id="loopCount">1</span>回目 <span class="loop-sep">/</span> 残り: <span id="loopTimer">60.0</span>秒
+        </p>
+      </div>
+    </div>
+  </div>
+  <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  <script type="module" src="script.js?v=3"></script>
+</body>
+
+</html>
