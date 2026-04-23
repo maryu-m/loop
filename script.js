@@ -5,8 +5,8 @@ const LOW_SPEC_MODE = true;
 
 // Scene / Camera / Renderer
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x30343c);
-scene.fog = new THREE.FogExp2(0x30343c, LOW_SPEC_MODE ? 0.02 : 0.015);
+scene.background = new THREE.Color(0x7a8fa8);
+scene.fog = new THREE.FogExp2(0x7a8fa8, LOW_SPEC_MODE ? 0.015 : 0.01);
 
 const camera = new THREE.PerspectiveCamera(
   75,
@@ -26,11 +26,11 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('container').appendChild(renderer.domElement);
 
 // Lights
-const hemi = new THREE.HemisphereLight(0x7f8894, 0x1d1f24, 0.45);
+const hemi = new THREE.HemisphereLight(0xc8d8f0, 0x5a6070, 1.4);
 scene.add(hemi);
-const ambient = new THREE.AmbientLight(0xaab2bf, 0.5);
+const ambient = new THREE.AmbientLight(0xd0d8e8, 1.2);
 scene.add(ambient);
-const dir = new THREE.DirectionalLight(0xd4d9e2, 0.55);
+const dir = new THREE.DirectionalLight(0xffffff, 1.5);
 dir.position.set(16, 28, 10);
 scene.add(dir);
 
@@ -45,7 +45,7 @@ const BUILDING_COUNT = LOW_SPEC_MODE ? 110 : 220;
 
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(CITY_SIZE, CITY_SIZE),
-  new THREE.MeshStandardMaterial({ color: 0x2f3239, roughness: 1.0, metalness: 0.0 })
+  new THREE.MeshStandardMaterial({ color: 0x707880, roughness: 1.0, metalness: 0.0 })
 );
 ground.rotation.x = -Math.PI / 2;
 ground.position.y = 0;
@@ -53,10 +53,10 @@ scene.add(ground);
 
 const boxGeo = new THREE.BoxGeometry(1, 1, 1);
 const buildingMats = [
-  new THREE.MeshStandardMaterial({ color: 0x575e69, roughness: 0.95 }),
-  new THREE.MeshStandardMaterial({ color: 0x5f5769, roughness: 0.95 }),
-  new THREE.MeshStandardMaterial({ color: 0x5a6660, roughness: 0.95 }),
-  new THREE.MeshStandardMaterial({ color: 0x665f59, roughness: 0.95 })
+  new THREE.MeshStandardMaterial({ color: 0x9aa4b4, roughness: 0.95 }),
+  new THREE.MeshStandardMaterial({ color: 0xa09ab4, roughness: 0.95 }),
+  new THREE.MeshStandardMaterial({ color: 0x9ab0a8, roughness: 0.95 }),
+  new THREE.MeshStandardMaterial({ color: 0xb0a89a, roughness: 0.95 })
 ];
 const buildingColliders = [];
 
